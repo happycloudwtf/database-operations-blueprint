@@ -10,6 +10,8 @@ license: MIT
 
 Read existing project instructions, infrastructure definitions, configuration references, schema/migrations and runbooks. Identify engine/version, local/staging/production boundaries, data sensitivity, expected load, ownership, access policy, availability, acceptable data loss (RPO), and recovery time (RTO). Distinguish proposal, provisioning, and operational change. Do not make live changes or open network access on the strength of a planning request.
 
+Read only the service and environment under discussion, plus the authoritative schema/runbook sections needed for that decision. Do not load every database or companion skill by default.
+
 ## 2. Choose and provision deliberately
 
 Compare existing service, managed service, and self-hosting against cost, patching, support, network integration, capacity and restore needs. For self-hosting use the project's supported runtime and a pinned supported engine release, persistent storage, reproducible provisioning, private connectivity, resource and connection limits, and monitoring. For managed service, identify which controls the provider owns and verify backup, failover and export capabilities. Begin in non-production; apply authorized changes in an agreed window using [Deployment](https://github.com/happycloudwtf/deployment-blueprint/blob/main/SKILL.md) for rollout and recovery gates.
@@ -25,6 +27,8 @@ Compare existing service, managed service, and self-hosting against cost, patchi
 Choose engine/provider-specific backups and point-in-time recovery where required. Record schedule, retention, encryption, location class, ownership, dependencies and alerts; include settings or roles not captured by the selected backup mechanism. A replica is not an independent backup, and a successful backup job is not a restore test. Restore to an isolated approved target without overwriting the source. Measure recovery time and recoverable point; check schema, roles, representative invariants and application connectivity, then record dated evidence and remaining gaps. Add checks for connection saturation, storage, backup age, replication lag where relevant, certificate expiry, and upgrade rollback constraints. Coordinate alerts with [Observability](https://github.com/happycloudwtf/observability-blueprint/blob/main/SKILL.md).
 
 ## 5. Maintain the database record at decision time
+
+In read-only or advice-only mode, do not write to project records or systems; report the suggested update and its evidence.
 
 Update the existing authoritative runbook/inventory as soon as a service, endpoint, access route, or purpose is decided or verified. If none exists and writing is in scope, adapt [the database runbook template](assets/database-runbook.template.md) to the project's operating docs, for example `docs/operations/databases.md`. Keep one entry per environment/service and link the authoritative table inventory; capture why each relevant database/schema/table exists, which feature uses it, and where the migration and ownership rules live. Use [Data Model](https://github.com/happycloudwtf/data-model-blueprint/blob/main/SKILL.md) for table semantics, [SQL Query](https://github.com/happycloudwtf/sql-query-blueprint/blob/main/SKILL.md) for queries and data changes, and [Redis](https://github.com/happycloudwtf/redis-blueprint/blob/main/SKILL.md) for derived keys or coupled recovery.
 
